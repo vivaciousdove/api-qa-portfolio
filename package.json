@@ -1,0 +1,16 @@
+{
+  "name": "api-qa-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Postman API regression portfolio for JSONPlaceholder and DummyJSON",
+  "scripts": {
+    "test": "newman run collections/regression.postman_collection.json --reporters cli,json,junit --reporter-json-export reports/regression.json --reporter-junit-export reports/regression.xml --timeout-request 20000",
+    "test:full": "newman run collections/portfolio.postman_collection.json --reporters cli,json,junit --reporter-json-export reports/full.json --reporter-junit-export reports/full.xml --timeout-request 20000"
+  },
+  "devDependencies": {
+    "newman": "6.2.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

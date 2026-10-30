@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="API QA Portfolio - Automated Regression" tests="16" time="2.408">
+  <testsuite name="Regression / RG-001 GET Existing Post Regression" id="d905df11-8855-455d-ac2b-367b8fbdb3a2" timestamp="2026-10-30T15:57:34.416Z" tests="4" failures="0" errors="0" time="0.249">
+    <testcase name="Status code is 200 OK" time="0.249" classname="RegressionRg001GetExistingPostRegression"/>
+    <testcase name="Response is an object" time="0.249" classname="RegressionRg001GetExistingPostRegression"/>
+    <testcase name="Post contains required fields" time="0.249" classname="RegressionRg001GetExistingPostRegression"/>
+    <testcase name="Post ID is 1" time="0.249" classname="RegressionRg001GetExistingPostRegression"/>
+  </testsuite>
+  <testsuite name="Regression / RG-002 GET Posts Collection Regression" id="150841a3-05a8-4995-b580-a6fba27d9e4c" timestamp="2026-10-30T15:57:34.416Z" tests="5" failures="0" errors="0" time="0.086">
+    <testcase name="Status code is 200 OK" time="0.086" classname="RegressionRg002GetPostsCollectionRegression"/>
+    <testcase name="Response is an array" time="0.086" classname="RegressionRg002GetPostsCollectionRegression"/>
+    <testcase name="Response contains 10 posts" time="0.086" classname="RegressionRg002GetPostsCollectionRegression"/>
+    <testcase name="Every post belongs to userId 1" time="0.086" classname="RegressionRg002GetPostsCollectionRegression"/>
+    <testcase name="Every post contains required fields" time="0.086" classname="RegressionRg002GetPostsCollectionRegression"/>
+  </testsuite>
+  <testsuite name="Regression / RG-003 POST Create Post Regression" id="c6017cb8-3b0a-40e9-b199-1820567d76fd" timestamp="2026-10-30T15:57:34.416Z" tests="7" failures="0" errors="0" time="0.086">
+    <testcase name="Status code is 201 Created" time="0.086" classname="RegressionRg003PostCreatePostRegression"/>
+    <testcase name="Response is an object" time="0.086" classname="RegressionRg003PostCreatePostRegression"/>
+    <testcase name="Title matches submitted value" time="0.086" classname="RegressionRg003PostCreatePostRegression"/>
+    <testcase name="Body matches submitted value" time="0.086" classname="RegressionRg003PostCreatePostRegression"/>
+    <testcase name="userId is 1" time="0.086" classname="RegressionRg003PostCreatePostRegression"/>
+    <testcase name="Generated ID is a number" time="0.086" classname="RegressionRg003PostCreatePostRegression"/>
+    <testcase name="Created post contains required fields" time="0.086" classname="RegressionRg003PostCreatePostRegression"/>
+  </testsuite>
+  <testsuite name="Regression / RG-004 PUT Full Update Regression" id="6cbc6650-530b-4d8b-891d-7c8543cf6412" timestamp="2026-10-30T15:57:34.416Z" tests="6" failures="0" errors="0" time="0.078">
+    <testcase name="Status code is 200 OK" time="0.078" classname="RegressionRg004PutFullUpdateRegression"/>
+    <testcase name="Response is an object" time="0.078" classname="RegressionRg004PutFullUpdateRegression"/>
+    <testcase name="Post ID remains 1" time="0.078" classname="RegressionRg004PutFullUpdateRegression"/>
+    <testcase name="Title matches updated value" time="0.078" classname="RegressionRg004PutFullUpdateRegression"/>
+    <testcase name="Body matches updated value" time="0.078" classname="RegressionRg004PutFullUpdateRegression"/>
+    <testcase name="userId remains 1" time="0.078" classname="RegressionRg004PutFullUpdateRegression"/>
+  </testsuite>
+  <testsuite name="Regression / RG-005 PATCH Partial Update Regression" id="50d61c6e-9398-4040-b2e8-167494108bef" timestamp="2026-10-30T15:57:34.416Z" tests="6" failures="0" errors="0" time="0.057">
+    <testcase name="Status code is 200 OK" time="0.057" classname="RegressionRg005PatchPartialUpdateRegression"/>
+    <testcase name="Response is an object" time="0.057" classname="RegressionRg005PatchPartialUpdateRegression"/>
+    <testcase name="Post ID remains 1" time="0.057" classname="RegressionRg005PatchPartialUpdateRegression"/>
+    <testcase name="Title matches patched value" time="0.057" classname="RegressionRg005PatchPartialUpdateRegression"/>
+    <testcase name="Body remains present" time="0.057" classname="RegressionRg005PatchPartialUpdateRegression"/>
+    <testcase name="userId remains 1" time="0.057" classname="RegressionRg005PatchPartialUpdateRegression"/>
+  </testsuite>
+  <testsuite name="Regression / RG-006 DELETE Post Regression" id="7928f358-627c-445b-8581-20357998596f" timestamp="2026-10-30T15:57:34.416Z" tests="3" failures="0" errors="0" time="0.094">
+    <testcase name="Status code is 200 OK" time="0.094" classname="RegressionRg006DeletePostRegression"/>
+    <testcase name="Response is an object" time="0.094" classname="RegressionRg006DeletePostRegression"/>
+    <testcase name="Response object is empty" time="0.094" classname="RegressionRg006DeletePostRegression"/>
+  </testsuite>
+  <testsuite name="E-commerce API / EC-001 GET Products" id="690e03e3-615b-4115-a2fc-d9f743aac539" timestamp="2026-10-30T15:57:34.416Z" tests="11" failures="0" errors="0" time="0.312">
+    <testcase name="Status code is 200 OK" time="0.312" classname="ECommerceApiEc001GetProducts"/>
+    <testcase name="Response body is an object" time="0.312" classname="ECommerceApiEc001GetProducts"/>
+    <testcase name="Products is an array" time="0.312" classname="ECommerceApiEc001GetProducts"/>
+    <testcase name="Response body contains at least one product" time="0.312" classname="ECommerceApiEc001GetProducts"/>
+    <testcase name="First product is an object" time="0.312" classname="ECommerceApiEc001GetProducts"/>
+    <testcase name="First product title is a string" time="0.312" classname="ECommerceApiEc001GetProducts"/>
+    <testcase name="First product price is a number" time="0.312" classname="ECommerceApiEc001GetProducts"/>
+    <testcase name="First product title is not empty" time="0.312" classname="ECommerceApiEc001GetProducts"/>
+    <testcase name="Every product title must be a string AND contain at least one character" time="0.312" classname="ECommerceApiEc001GetProducts"/>
+    <testcase name="Every product price must be a number AND greater than zero" time="0.312" classname="ECommerceApiEc001GetProducts"/>
+    <testcase name="Every product must include the required keys" time="0.312" classname="ECommerceApiEc001GetProducts"/>
+  </testsuite>
+  <testsuite name="E-commerce API / EC-002 GET Single Product" id="6d7c4d1f-b720-4aa8-90ba-c2b0931046d1" timestamp="2026-10-30T15:57:34.416Z" tests="6" failures="0" errors="0" time="0.072">
+    <testcase name="Status code is 200 OK" time="0.072" classname="ECommerceApiEc002GetSingleProduct"/>
+    <testcase name="Response body is a single object" time="0.072" classname="ECommerceApiEc002GetSingleProduct"/>
+    <testcase name="Product ID is 1" time="0.072" classname="ECommerceApiEc002GetSingleProduct"/>
+    <testcase name="Product contains required fields" time="0.072" classname="ECommerceApiEc002GetSingleProduct"/>
+    <testcase name="Product text fields are nonempty strings" time="0.072" classname="ECommerceApiEc002GetSingleProduct"/>
+    <testcase name="Product price is a positive number" time="0.072" classname="ECommerceApiEc002GetSingleProduct"/>
+  </testsuite>
+  <testsuite name="E-commerce API / EC-003 GET Nonexistent Product" id="acb4762f-3b7f-4688-bf11-8ad82055b279" timestamp="2026-10-30T15:57:34.416Z" tests="3" failures="0" errors="0" time="0.275">
+    <testcase name="HTTP 404" time="0.275" classname="ECommerceApiEc003GetNonexistentProduct"/>
+    <testcase name="Error is an object" time="0.275" classname="ECommerceApiEc003GetNonexistentProduct"/>
+    <testcase name="Error identifies missing product" time="0.275" classname="ECommerceApiEc003GetNonexistentProduct"/>
+  </testsuite>
+  <testsuite name="E-commerce API / EC-004 GET Product Pagination" id="15e177d1-88f8-4382-b0cf-c999432b0a0a" timestamp="2026-10-30T15:57:34.416Z" tests="4" failures="0" errors="0" time="0.162">
+    <testcase name="HTTP 200" time="0.162" classname="ECommerceApiEc004GetProductPagination"/>
+    <testcase name="Five products returned" time="0.162" classname="ECommerceApiEc004GetProductPagination"/>
+    <testcase name="Pagination metadata matches request" time="0.162" classname="ECommerceApiEc004GetProductPagination"/>
+    <testcase name="Products have unique numeric IDs" time="0.162" classname="ECommerceApiEc004GetProductPagination"/>
+  </testsuite>
+  <testsuite name="E-commerce API / EC-005 GET Search Products" id="ec47b9e8-461d-474c-a96b-2a2773320637" timestamp="2026-10-30T15:57:34.416Z" tests="3" failures="0" errors="0" time="0.163">
+    <testcase name="HTTP 200" time="0.163" classname="ECommerceApiEc005GetSearchProducts"/>
+    <testcase name="Search returns products" time="0.163" classname="ECommerceApiEc005GetSearchProducts"/>
+    <testcase name="Returned product text matches phone query" time="0.163" classname="ECommerceApiEc005GetSearchProducts"/>
+  </testsuite>
+  <testsuite name="E-commerce API / EC-006 GET Search No Matches" id="a81d6855-bd5a-4976-98c0-5fdb1e26193c" timestamp="2026-10-30T15:57:34.416Z" tests="3" failures="0" errors="0" time="0.170">
+    <testcase name="HTTP 200" time="0.170" classname="ECommerceApiEc006GetSearchNoMatches"/>
+    <testcase name="No matching products" time="0.170" classname="ECommerceApiEc006GetSearchNoMatches"/>
+    <testcase name="Total is zero" time="0.170" classname="ECommerceApiEc006GetSearchNoMatches"/>
+  </testsuite>
+  <testsuite name="E-commerce API / EC-007 GET Product Contract" id="8b77461d-3349-4318-bde1-d020e6d8deb0" timestamp="2026-10-30T15:57:34.416Z" tests="2" failures="0" errors="0" time="0.046">
+    <testcase name="HTTP 200" time="0.046" classname="ECommerceApiEc007GetProductContract"/>
+    <testcase name="Product matches JSON schema" time="0.046" classname="ECommerceApiEc007GetProductContract"/>
+  </testsuite>
+  <testsuite name="E-commerce API / EC-008 POST Simulated Create Product" id="10098f56-6c7d-4b50-b111-bb0a9b8d665f" timestamp="2026-10-30T15:57:34.416Z" tests="3" failures="0" errors="0" time="0.211">
+    <testcase name="HTTP 201" time="0.211" classname="ECommerceApiEc008PostSimulatedCreateProduct"/>
+    <testcase name="Generated ID is positive integer" time="0.211" classname="ECommerceApiEc008PostSimulatedCreateProduct"/>
+    <testcase name="Submitted fields are returned" time="0.211" classname="ECommerceApiEc008PostSimulatedCreateProduct"/>
+  </testsuite>
+  <testsuite name="E-commerce API / EC-009 PATCH Simulated Product Update" id="9ba7c659-a577-40d2-83fd-4b2f7f107e02" timestamp="2026-10-30T15:57:34.416Z" tests="4" failures="0" errors="0" time="0.188">
+    <testcase name="HTTP 200" time="0.188" classname="ECommerceApiEc009PatchSimulatedProductUpdate"/>
+    <testcase name="Product ID remains 1" time="0.188" classname="ECommerceApiEc009PatchSimulatedProductUpdate"/>
+    <testcase name="Updated title is returned" time="0.188" classname="ECommerceApiEc009PatchSimulatedProductUpdate"/>
+    <testcase name="Other required fields remain" time="0.188" classname="ECommerceApiEc009PatchSimulatedProductUpdate"/>
+  </testsuite>
+  <testsuite name="E-commerce API / EC-010 DELETE Simulated Product" id="ecb7d190-9b89-4171-9a7b-2b58e1ec9d0c" timestamp="2026-10-30T15:57:34.416Z" tests="4" failures="0" errors="0" time="0.159">
+    <testcase name="HTTP 200" time="0.159" classname="ECommerceApiEc010DeleteSimulatedProduct"/>
+    <testcase name="Deleted product ID is 1" time="0.159" classname="ECommerceApiEc010DeleteSimulatedProduct"/>
+    <testcase name="Deletion flag is true" time="0.159" classname="ECommerceApiEc010DeleteSimulatedProduct"/>
+    <testcase name="Deletion timestamp is valid" time="0.159" classname="ECommerceApiEc010DeleteSimulatedProduct"/>
+  </testsuite>
+</testsuites>

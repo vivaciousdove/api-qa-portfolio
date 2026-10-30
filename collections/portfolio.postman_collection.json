@@ -1,0 +1,2105 @@
+{
+  "info": {
+    "_postman_id": "9a82aa4d-3a15-4d02-9b44-7c37dfe0be59",
+    "name": "API QA Portfolio - JSONPlaceholder",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "37693458"
+  },
+  "item": [
+    {
+      "name": "Smoke",
+      "item": []
+    },
+    {
+      "name": "Functional",
+      "item": [
+        {
+          "name": "FUN-001 GET Single Post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"ID is 1\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.id).to.eql(1);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"ID is a number\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.id).to.be.a(\"number\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response contains all required fields\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(responseJson).to.have.property(\"userId\");\r",
+                  "    pm.expect(responseJson).to.have.property(\"id\");\r",
+                  "    pm.expect(responseJson).to.have.property(\"title\");\r",
+                  "    pm.expect(responseJson).to.have.property(\"body\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"userId is a number\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.userId).to.be.a(\"number\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"title is a string\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.title).to.be.a(\"string\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"body is a string\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.body).to.be.a(\"string\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FUN-002 GET Posts by User 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is an array\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson).to.be.an(\"array\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response contains 10 posts\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.length).to.eql(10);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Every post belongs to userId 1\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "\r",
+                  "    responseJson.forEach(function (post) {\r",
+                  "        pm.expect(post.userId).to.eql(1);\r",
+                  "    });\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts?userId=1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FUN-003 GET Posts by User 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is an array\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson).to.be.an(\"array\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response contains 10 posts\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.length).to.eql(10);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Every post belongs to userId 2\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "\r",
+                  "    responseJson.forEach(function (post) {\r",
+                  "        pm.expect(post.userId).to.eql(2);\r",
+                  "    });\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts?userId=2",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FUN-004 POST Create Post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is an object\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Title matches submitted value\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.title).to.eql(\"QA API Test\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Body matches submitted value\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.body).to.eql(\"Testing POST with Postman\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"userId matches submitted value\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.userId).to.eql(1);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response contains an ID\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson).to.have.property(\"id\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"ID is a number\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.id).to.be.a(\"number\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"QA API Test\",\r\n  \"body\": \"Testing POST with Postman\",\r\n  \"userId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FUN-005 PUT Update Post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is an object\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"ID is 1\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.id).to.eql(1);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Title matches updated value\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.title).to.eql(\"Updated QA API Test\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Body matches updated value\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.body).to.eql(\"Testing PUT with Postman\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"userId remains 1\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.userId).to.eql(1);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id\": 1,\r\n  \"title\": \"Updated QA API Test\",\r\n  \"body\": \"Testing PUT with Postman\",\r\n  \"userId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FUN-006 PATCH Partial Update",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is an object\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"ID remains 1\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.id).to.eql(1);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Title matches patched value\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.title).to.eql(\"Patched QA API Test\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"userId is preserved\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson).to.have.property(\"userId\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Body is preserved\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson).to.have.property(\"body\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Patched QA API Test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FUN-007 DELETE Post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is an object\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response object is empty\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(Object.keys(responseJson)).to.have.lengthOf(0);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Negative",
+      "item": [
+        {
+          "name": "NEG-001 GET Nonexistent Post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is an object\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response object is empty\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(Object.keys(responseJson)).to.have.lengthOf(0);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/9999",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "NEG-002 GET Zero-Result User Filter",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is an array\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson).to.be.an(\"array\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response array is empty\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson).to.have.lengthOf(0);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts?userId=9999",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "9999"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "NEG-003 GET Invalid Resource Identifier",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is an object\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response object is empty\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(Object.keys(responseJson)).to.have.lengthOf(0);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/abc",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "abc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "NEG-004 POST Missing Required Data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is an object\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Title matches submitted value\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.title).to.eql(\"Incomplete QA API Test\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response contains generated ID\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson).to.have.property(\"id\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Generated ID is a number\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.id).to.be.a(\"number\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Incomplete QA API Test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "NEG-005 POST Empty Body",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is an object\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response contains generated ID\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson).to.have.property(\"id\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Generated ID is a number\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.id).to.be.a(\"number\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "NEG-006 POST Invalid Data Types",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is an object\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Title remains a number\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.title).to.be.a(\"number\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Body remains a boolean\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.body).to.be.a(\"boolean\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"userId remains a string\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.userId).to.be.a(\"string\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Generated ID is a number\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.id).to.be.a(\"number\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": 123,\r\n  \"body\": true,\r\n  \"userId\": \"abc\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Regression",
+      "item": [
+        {
+          "name": "RG-001 GET Existing Post Regression",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Parse the JSON response so individual post properties can be validated.\r",
+                  "const responseJson = pm.response.json();\r",
+                  "\r",
+                  "// Verify the endpoint remains available and returns a successful HTTP response.\r",
+                  "pm.test(\"Status code is 200 OK\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the response remains an object representing a single post.\r",
+                  "pm.test(\"Response is an object\", function () {\r",
+                  "    pm.expect(responseJson).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the established post contract still contains all required fields.\r",
+                  "// A missing field could indicate a breaking regression for API consumers.\r",
+                  "pm.test(\"Post contains required fields\", function () {\r",
+                  "    pm.expect(responseJson).to.have.all.keys(\r",
+                  "        \"userId\",\r",
+                  "        \"id\",\r",
+                  "        \"title\",\r",
+                  "        \"body\"\r",
+                  "    );\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the endpoint continues returning the specific resource requested.\r",
+                  "pm.test(\"Post ID is 1\", function () {\r",
+                  "    pm.expect(responseJson.id).to.eql(1);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RG-002 GET Posts Collection Regression",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Parse the response so the returned collection can be validated.\r",
+                  "const responseJson = pm.response.json();\r",
+                  "\r",
+                  "// Verify the collection endpoint remains available.\r",
+                  "pm.test(\"Status code is 200 OK\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the endpoint continues returning a collection.\r",
+                  "pm.test(\"Response is an array\", function () {\r",
+                  "    pm.expect(responseJson).to.be.an(\"array\");\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the expected test-data collection size remains stable.\r",
+                  "pm.test(\"Response contains 10 posts\", function () {\r",
+                  "    pm.expect(responseJson.length).to.eql(10);\r",
+                  "});\r",
+                  "\r",
+                  "// Verify every returned post belongs to the requested user.\r",
+                  "pm.test(\"Every post belongs to userId 1\", function () {\r",
+                  "    responseJson.forEach(function (post) {\r",
+                  "        pm.expect(post.userId).to.eql(1);\r",
+                  "    });\r",
+                  "});\r",
+                  "\r",
+                  "// Verify each returned post retains the expected resource structure.\r",
+                  "pm.test(\"Every post contains required fields\", function () {\r",
+                  "    responseJson.forEach(function (post) {\r",
+                  "        pm.expect(post).to.have.all.keys(\r",
+                  "            \"userId\",\r",
+                  "            \"id\",\r",
+                  "            \"title\",\r",
+                  "            \"body\"\r",
+                  "        );\r",
+                  "    });\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts?userId=1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RG-003 POST Create Post Regression",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Parse the response so the created resource can be validated.\r",
+                  "const responseJson = pm.response.json();\r",
+                  "\r",
+                  "// Verify the create operation continues returning the expected status.\r",
+                  "pm.test(\"Status code is 201 Created\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the endpoint returns a single created resource.\r",
+                  "pm.test(\"Response is an object\", function () {\r",
+                  "    pm.expect(responseJson).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the submitted title is returned correctly.\r",
+                  "pm.test(\"Title matches submitted value\", function () {\r",
+                  "    pm.expect(responseJson.title).to.eql(\"QA Regression Test\");\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the submitted body is returned correctly.\r",
+                  "pm.test(\"Body matches submitted value\", function () {\r",
+                  "    pm.expect(responseJson.body).to.eql(\r",
+                  "        \"Validating create post behavior remains stable\"\r",
+                  "    );\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the created resource remains associated with the expected user.\r",
+                  "pm.test(\"userId is 1\", function () {\r",
+                  "    pm.expect(responseJson.userId).to.eql(1);\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the API generates an ID for the new resource.\r",
+                  "pm.test(\"Generated ID is a number\", function () {\r",
+                  "    pm.expect(responseJson.id).to.be.a(\"number\");\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the created resource retains the expected contract.\r",
+                  "pm.test(\"Created post contains required fields\", function () {\r",
+                  "    pm.expect(responseJson).to.have.all.keys(\r",
+                  "        \"title\",\r",
+                  "        \"body\",\r",
+                  "        \"userId\",\r",
+                  "        \"id\"\r",
+                  "    );\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"QA Regression Test\",\r\n    \"body\": \"Validating create post behavior remains stable\",\r\n    \"userId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RG-004 PUT Full Update Regression",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Parse the update response so the returned resource can be validated.\r",
+                  "const responseJson = pm.response.json();\r",
+                  "\r",
+                  "// Verify the API continues reporting a successful full update.\r",
+                  "pm.test(\"Status code is 200 OK\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the update endpoint continues returning a JSON object.\r",
+                  "pm.test(\"Response is an object\", function () {\r",
+                  "    pm.expect(responseJson).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the API continues returning the resource that was updated.\r",
+                  "pm.test(\"Post ID remains 1\", function () {\r",
+                  "    pm.expect(responseJson.id).to.eql(1);\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the updated title is preserved in the response.\r",
+                  "pm.test(\"Title matches updated value\", function () {\r",
+                  "    pm.expect(responseJson.title).to.eql(\"Updated QA Regression Test\");\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the updated body is preserved in the response.\r",
+                  "pm.test(\"Body matches updated value\", function () {\r",
+                  "    pm.expect(responseJson.body).to.eql(\r",
+                  "        \"Validating full update behavior remains stable\"\r",
+                  "    );\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the updated resource remains associated with the expected user.\r",
+                  "pm.test(\"userId remains 1\", function () {\r",
+                  "    pm.expect(responseJson.userId).to.eql(1);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id\": 1,\r\n  \"title\": \"Updated QA Regression Test\",\r\n  \"body\": \"Validating full update behavior remains stable\",\r\n  \"userId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RG-005 PATCH Partial Update Regression",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Parse the partial-update response so returned values can be validated.\r",
+                  "const responseJson = pm.response.json();\r",
+                  "\r",
+                  "// Verify the API continues reporting a successful partial update.\r",
+                  "pm.test(\"Status code is 200 OK\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the PATCH endpoint continues returning a JSON object.\r",
+                  "pm.test(\"Response is an object\", function () {\r",
+                  "    pm.expect(responseJson).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the API continues returning the resource that was partially updated.\r",
+                  "pm.test(\"Post ID remains 1\", function () {\r",
+                  "    pm.expect(responseJson.id).to.eql(1);\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the field submitted for modification contains the new value.\r",
+                  "pm.test(\"Title matches patched value\", function () {\r",
+                  "    pm.expect(responseJson.title).to.eql(\"Patched QA Regression Test\");\r",
+                  "});\r",
+                  "\r",
+                  "// Verify an untouched field remains present after the partial update.\r",
+                  "// This protects against PATCH unintentionally removing existing resource data.\r",
+                  "pm.test(\"Body remains present\", function () {\r",
+                  "    pm.expect(responseJson.body).to.be.a(\"string\");\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the resource remains associated with its existing user.\r",
+                  "pm.test(\"userId remains 1\", function () {\r",
+                  "    pm.expect(responseJson.userId).to.eql(1);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Patched QA Regression Test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RG-006 DELETE Post Regression",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Parse the DELETE response so its returned structure can be validated.\r",
+                  "const responseJson = pm.response.json();\r",
+                  "\r",
+                  "// Verify the API continues reporting successful processing of the DELETE request.\r",
+                  "pm.test(\"Status code is 200 OK\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the DELETE endpoint continues returning a JSON object.\r",
+                  "pm.test(\"Response is an object\", function () {\r",
+                  "    pm.expect(responseJson).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the established DELETE response remains an empty object.\r",
+                  "// Unexpected response properties could indicate a change in the API contract.\r",
+                  "pm.test(\"Response object is empty\", function () {\r",
+                  "    pm.expect(Object.keys(responseJson)).to.have.lengthOf(0);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Patched QA Regression Test\"\r\n}"
+            },
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Contract",
+      "item": [
+        {
+          "name": "CT-001 GET Single Post Contract",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response matches expected contract\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(responseJson).to.have.property(\"userId\");\r",
+                  "    pm.expect(responseJson).to.have.property(\"id\");\r",
+                  "    pm.expect(responseJson).to.have.property(\"title\");\r",
+                  "    pm.expect(responseJson).to.have.property(\"body\");\r",
+                  "\r",
+                  "    pm.expect(responseJson.userId).to.be.a(\"number\");\r",
+                  "    pm.expect(responseJson.id).to.be.a(\"number\");\r",
+                  "    pm.expect(responseJson.title).to.be.a(\"string\");\r",
+                  "    pm.expect(responseJson.body).to.be.a(\"string\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": 1,\r\n  \"id\": 1,\r\n  \"title\": \"some text\",\r\n  \"body\": \"some text\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CT-002 GET Posts Collection Contract",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response is an array\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson).to.be.an(\"array\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Every post matches expected contract\", function () {\r",
+                  "    const responseJson = pm.response.json();\r",
+                  "\r",
+                  "    responseJson.forEach(function (post) {\r",
+                  "        pm.expect(post).to.have.property(\"userId\");\r",
+                  "        pm.expect(post).to.have.property(\"id\");\r",
+                  "        pm.expect(post).to.have.property(\"title\");\r",
+                  "        pm.expect(post).to.have.property(\"body\");\r",
+                  "\r",
+                  "        pm.expect(post.userId).to.be.a(\"number\");\r",
+                  "        pm.expect(post.id).to.be.a(\"number\");\r",
+                  "        pm.expect(post.title).to.be.a(\"string\");\r",
+                  "        pm.expect(post.body).to.be.a(\"string\");\r",
+                  "    });\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts?userId=1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CT-003 GET Single Post JSON Schema",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const schema = {\r",
+                  "    type: \"object\",\r",
+                  "\r",
+                  "    required: [\r",
+                  "        \"userId\",\r",
+                  "        \"id\",\r",
+                  "        \"title\",\r",
+                  "        \"body\"\r",
+                  "    ],\r",
+                  "\r",
+                  "    properties: {\r",
+                  "        userId: { type: \"integer\" },\r",
+                  "        id:     { type: \"integer\" },\r",
+                  "        title:  { type: \"string\" },\r",
+                  "        body:   { type: \"string\" }\r",
+                  "    }\r",
+                  "};\r",
+                  "\r",
+                  "pm.test(\"Response matches JSON Schema\", function () {\r",
+                  "    pm.response.to.have.jsonSchema(schema);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": 1,\r\n  \"id\": 1,\r\n  \"title\": \"some text\",\r\n  \"body\": \"some text\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CT-004 GET Intentional Schema Failure",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const schema = {\r",
+                  "    type: \"object\",\r",
+                  "\r",
+                  "    required: [\r",
+                  "        \"userId\",\r",
+                  "        \"id\",\r",
+                  "        \"title\",\r",
+                  "        \"body\"\r",
+                  "    ],\r",
+                  "\r",
+                  "    properties: {\r",
+                  "        userId: { type: \"integer\" },\r",
+                  "        id:     { type: \"integer\" },\r",
+                  "        title:  { type: \"string\" }, // intentionally WRONG\r",
+                  "        body:   { type: \"string\" }\r",
+                  "    }\r",
+                  "};\r",
+                  "\r",
+                  "pm.test(\"Response matches JSON Schema\", function () {\r",
+                  "    pm.response.to.have.jsonSchema(schema);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CT-005 GET Required Field Schema Validation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Define the expected contract for a single post response.\r",
+                  "const schema = {\r",
+                  "    type: \"object\",\r",
+                  "\r",
+                  "    // These fields are required for a valid post response.\r",
+                  "    required: [\r",
+                  "        \"userId\",\r",
+                  "        \"id\",\r",
+                  "        \"title\",\r",
+                  "        \"body\"\r",
+                  "    ],\r",
+                  "\r",
+                  "    // Define the expected data type for each required field.\r",
+                  "    properties: {\r",
+                  "        userId: { type: \"integer\" },\r",
+                  "        id:     { type: \"integer\" },\r",
+                  "        title:  { type: \"string\" },\r",
+                  "        body:   { type: \"string\" }\r",
+                  "    }\r",
+                  "};\r",
+                  "\r",
+                  "// Verify that all required fields exist and conform to the expected schema.\r",
+                  "pm.test(\"Response contains all required contract fields\", function () {\r",
+                  "    pm.response.to.have.jsonSchema(schema);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CT-006 GET Posts Collection JSON Schema",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Define the expected contract for the posts collection response.\r",
+                  "const schema = {\r",
+                  "    type: \"array\",\r",
+                  "\r",
+                  "    // Every item returned in the array must follow this object structure.\r",
+                  "    items: {\r",
+                  "        type: \"object\",\r",
+                  "\r",
+                  "        // Each post must contain all required fields.\r",
+                  "        required: [\r",
+                  "            \"userId\",\r",
+                  "            \"id\",\r",
+                  "            \"title\",\r",
+                  "            \"body\"\r",
+                  "        ],\r",
+                  "\r",
+                  "        // Define the expected data type for each post field.\r",
+                  "        properties: {\r",
+                  "            userId: { type: \"integer\" },\r",
+                  "            id:     { type: \"integer\" },\r",
+                  "            title:  { type: \"string\" },\r",
+                  "            body:   { type: \"string\" }\r",
+                  "        }\r",
+                  "    }\r",
+                  "};\r",
+                  "\r",
+                  "// Verify that the complete posts collection conforms to the expected schema.\r",
+                  "pm.test(\"Posts collection matches JSON Schema\", function () {\r",
+                  "    pm.response.to.have.jsonSchema(schema);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts?userId=1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CT-007 POST Create Post Contract",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Define the expected contract for a successfully created post.\r",
+                  "const schema = {\r",
+                  "    type: \"object\",\r",
+                  "\r",
+                  "    // A successful creation response must contain the submitted\r",
+                  "    // post fields plus the ID generated by the API.\r",
+                  "    required: [\r",
+                  "        \"title\",\r",
+                  "        \"body\",\r",
+                  "        \"userId\",\r",
+                  "        \"id\"\r",
+                  "    ],\r",
+                  "\r",
+                  "    // Define the expected data type for each response field.\r",
+                  "    properties: {\r",
+                  "        title:  { type: \"string\" },\r",
+                  "        body:   { type: \"string\" },\r",
+                  "        userId: { type: \"integer\" },\r",
+                  "        id:     { type: \"integer\" }\r",
+                  "    }\r",
+                  "};\r",
+                  "\r",
+                  "// Verify the API uses the expected HTTP status for resource creation.\r",
+                  "pm.test(\"Status code is 201 Created\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "// Verify the complete creation response conforms to the expected contract.\r",
+                  "pm.test(\"Created post matches JSON Schema\", function () {\r",
+                  "    pm.response.to.have.jsonSchema(schema);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"QA Contract Test\",\r\n  \"body\": \"Validating POST response schema\",\r\n  \"userId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "E-commerce API",
+      "item": [
+        {
+          "name": "EC-001 GET Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJson = pm.response.json();\r\n\r\npm.test(\"Status code is 200 OK\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Response body is an object\", function () {\r\n    pm.expect(responseJson).to.be.an(\"object\");\r\n});\r\n\r\npm.test(\"Products is an array\", function () {\r\n    pm.expect(responseJson.products).to.be.an(\"array\");\r\n});\r\n\r\npm.test(\"Response body contains at least one product\", function () {\r\n    pm.expect(responseJson.products).to.have.lengthOf.at.least(1);\r\n});\r\n\r\npm.test(\"First product is an object\", function () {\r\n    pm.expect(responseJson.products[0]).to.be.an(\"object\");\r\n});\r\n\r\npm.test(\"First product title is a string\", function () {\r\n    pm.expect(responseJson.products[0].title).to.be.a(\"string\");\r\n});\r\n\r\npm.test(\"First product price is a number\", function () {\r\n    pm.expect(responseJson.products[0].price).to.be.a(\"number\");\r\n});\r\n\r\npm.test(\"First product title is not empty\", function () {\r\n    pm.expect(responseJson.products[0].title).to.have.lengthOf.at.least(1);\r\n});\r\n\r\npm.test(\"Every product title must be a string AND contain at least one character\", function () {\r\n    responseJson.products.forEach(function (product) {\r\n        pm.expect(product.title).to.be.a(\"string\");\r\n        pm.expect(product.title).to.have.lengthOf.at.least(1);\r\n    });\r\n});\r\n\r\npm.test(\"Every product price must be a number AND greater than zero\", function () {\r\n    responseJson.products.forEach(function (product) {\r\n        pm.expect(product.price).to.be.a(\"number\");\r\n        pm.expect(product.price).to.be.greaterThan(0);\r\n    });\r\n});\r\n\r\npm.test(\"Every product must include the required keys\", function () {\r\n    responseJson.products.forEach(function (product) {\r\n        pm.expect(product).to.include.all.keys(\r\n            \"id\",\r\n            \"title\",\r\n            \"description\",\r\n            \"category\",\r\n            \"price\"\r\n        );\r\n    });\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "EC-002 GET Single Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response body is a single object\", function () {",
+                  "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                  "});",
+                  "pm.test(\"Product ID is 1\", function () {",
+                  "    pm.expect(pm.response.json().id).to.eql(1);",
+                  "});",
+                  "pm.test(\"Product contains required fields\", function () {",
+                  "    pm.expect(pm.response.json()).to.include.all.keys(\"id\", \"title\", \"description\", \"category\", \"price\");",
+                  "});",
+                  "pm.test(\"Product text fields are nonempty strings\", function () {",
+                  "    const product = pm.response.json();",
+                  "    [\"title\", \"description\", \"category\"].forEach(function (field) {",
+                  "        pm.expect(product[field], field).to.be.a(\"string\");",
+                  "        pm.expect(product[field].trim().length, field).to.be.greaterThan(0);",
+                  "    });",
+                  "});",
+                  "pm.test(\"Product price is a positive number\", function () {",
+                  "    pm.expect(pm.response.json().price).to.be.a(\"number\");",
+                  "    pm.expect(pm.response.json().price).to.be.greaterThan(0);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/1",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            },
+            "description": "Validate one product. Positive price and nonempty text are portfolio acceptance criteria."
+          },
+          "response": []
+        },
+        {
+          "name": "EC-003 GET Nonexistent Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"Error is an object\", function () { const data = pm.response.json(); pm.expect(data).to.be.an(\"object\"); });",
+                  "pm.test(\"Error identifies missing product\", function () { const data = pm.response.json(); pm.expect(data.message).to.be.a(\"string\"); pm.expect(data.message).to.include(\"999999\"); pm.expect(data.message.toLowerCase()).to.include(\"not found\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/999999",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "EC-004 GET Product Pagination",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Five products returned\", function () { const data = pm.response.json(); pm.expect(data.products).to.be.an(\"array\").with.lengthOf(5); });",
+                  "pm.test(\"Pagination metadata matches request\", function () { const data = pm.response.json(); pm.expect(data.limit).to.eql(5); pm.expect(data.skip).to.eql(5); pm.expect(data.total).to.be.a(\"number\").and.to.be.at.least(10); });",
+                  "pm.test(\"Products have unique numeric IDs\", function () { const data = pm.response.json(); const ids=data.products.map(p=>p.id); ids.forEach(id=>pm.expect(id).to.be.a(\"number\")); pm.expect(new Set(ids).size).to.eql(ids.length); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products?limit=5&skip=5",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                },
+                {
+                  "key": "skip",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "EC-005 GET Search Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Search returns products\", function () { const data = pm.response.json(); pm.expect(data.products).to.be.an(\"array\").and.not.empty; });",
+                  "pm.test(\"Returned product text matches phone query\", function () { const data = pm.response.json(); data.products.forEach(p=>{ pm.expect(p.title).to.be.a(\"string\"); pm.expect(p.description).to.be.a(\"string\"); pm.expect((p.title+\" \"+p.description).toLowerCase()).to.include(\"phone\"); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/search?q=phone",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "phone"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "EC-006 GET Search No Matches",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"No matching products\", function () { const data = pm.response.json(); pm.expect(data.products).to.be.an(\"array\").with.lengthOf(0); });",
+                  "pm.test(\"Total is zero\", function () { const data = pm.response.json(); pm.expect(data.total).to.eql(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/search?q=qa_no_match_8f42d71b",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "qa_no_match_8f42d71b"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "EC-007 GET Product Contract",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Product matches JSON schema\", function () { const data = pm.response.json(); pm.response.to.have.jsonSchema({\"type\": \"object\", \"required\": [\"id\", \"title\", \"description\", \"category\", \"price\"], \"properties\": {\"id\": {\"type\": \"integer\", \"minimum\": 1}, \"title\": {\"type\": \"string\", \"minLength\": 1}, \"description\": {\"type\": \"string\"}, \"category\": {\"type\": \"string\", \"minLength\": 1}, \"price\": {\"type\": \"number\", \"minimum\": 0}}}); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/1",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "EC-008 POST Simulated Create Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Generated ID is positive integer\", function () { const data = pm.response.json(); pm.expect(data.id).to.be.a(\"number\"); pm.expect(Number.isInteger(data.id)).to.eql(true); pm.expect(data.id).to.be.greaterThan(0); });",
+                  "pm.test(\"Submitted fields are returned\", function () { const data = pm.response.json(); const sent=JSON.parse(pm.request.body.raw); pm.expect(data.title).to.eql(sent.title); pm.expect(data.price).to.eql(sent.price); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"QA Portfolio Product\",\n  \"price\": 19.99\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://dummyjson.com/products/add",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "EC-009 PATCH Simulated Product Update",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Product ID remains 1\", function () { const data = pm.response.json(); pm.expect(data.id).to.eql(1); });",
+                  "pm.test(\"Updated title is returned\", function () { const data = pm.response.json(); pm.expect(data.title).to.eql(JSON.parse(pm.request.body.raw).title); });",
+                  "pm.test(\"Other required fields remain\", function () { const data = pm.response.json(); pm.expect(data).to.include.all.keys(\"price\",\"description\",\"category\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"QA Updated Product\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://dummyjson.com/products/1",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "EC-010 DELETE Simulated Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Deleted product ID is 1\", function () { const data = pm.response.json(); pm.expect(data.id).to.eql(1); });",
+                  "pm.test(\"Deletion flag is true\", function () { const data = pm.response.json(); pm.expect(data.isDeleted).to.eql(true); });",
+                  "pm.test(\"Deletion timestamp is valid\", function () { const data = pm.response.json(); pm.expect(data.deletedOn).to.be.a(\"string\"); pm.expect(Number.isNaN(Date.parse(data.deletedOn))).to.eql(false); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/1",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
