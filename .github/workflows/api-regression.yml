@@ -1,34 +1,69 @@
+# The workflow name shown in GitHub's Actions tab.
 name: API regression
 
+# TRIGGERS: These events start the workflow.
 on:
-  push:
-  pull_request:
-  workflow_dispatch:
+  push:                 # Run when changes are pushed to this repository.
+  pull_request:         # Run when a pull request is opened or updated.
+  workflow_dispatch:    # Allow you to start a run with "Run workflow."
 
+# Give the workflow permission to read the repository's files.
 permissions:
   contents: read
 
 jobs:
+  # Our job is called "regression."
   regression:
+    # Use a temporary Linux computer provided by GitHub.
     runs-on: ubuntu-latest
+
+    # Stop this job if it takes longer than 10 minutes.
     timeout-minutes: 10
+
+    # Perform these steps in order.
     steps:
+      # STEP 1: Copy this repository into the temporary computer.
       - uses: actions/checkout@v7
         with:
+          # Don't leave GitHub credentials in the local Git configuration.
           persist-credentials: false
+
+      # STEP 2: Prepare Node.js and npm.
+      # Newman needs Node.js; npm installs the project's dependencies.
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
+          # Reuse downloaded npm packages to speed up installation.
           cache: npm
+
+      # STEP 3: Install the versions recorded in package-lock.json.
+      # This includes Newman. This step installs it; it doesn't run tests.
       - name: Install locked dependencies
+        # Skip package install scripts, the audit, and funding notices.
         run: npm ci --ignore-scripts --no-audit --no-fund
+
+      # STEP 4: Run the "test" command defined in package.json.
+      # In our project, that command starts Newman and tells it to read:
+      # collections/regression.postman_collection.json
+      # Newman sends the requests, checks assertions, and creates reports.
+      # Failed requests or assertions make this step fail.
       - name: Run API regression
         run: npm test
+
+      # STEP 5: Save the generated reports for download from GitHub.
       - name: Save test reports
+        # Try to save reports even if an earlier step failed.
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          # The downloadable report bundle's name.
           name: api-regression-reports
+
+          # The folder containing Newman's generated reports.
           path: reports/
+
+          # Show a warning if there are no report files to upload.
           if-no-files-found: warn
+
+          # Keep the uploaded reports for 14 days.
           retention-days: 14
