@@ -4,7 +4,9 @@ API testing portfolio using Postman, Newman, and GitHub Actions to test the JSON
 
 ## Verified results
 
-On October 30, 2026, the automated regression suite passed locally and in GitHub Actions:
+The original eight-phase API QA portfolio build was completed on October 30, 2026.
+
+The automated regression suite passed locally and in GitHub Actions. The October 30 workflow run was subsequently rerun successfully, and its Newman execution log was reviewed on November 15, 2026.
 
 | Measure            | Result |
 | ------------------ | ------ |
@@ -13,7 +15,25 @@ On October 30, 2026, the automated regression suite passed locally and in GitHub
 | Failures           | 0      |
 | Skipped assertions | 0      |
 
-The GitHub Actions report was downloaded and reviewed to confirm these results. The suite covers six JSONPlaceholder regression requests and ten DummyJSON e-commerce requests.
+**GitHub Actions execution evidence**
+
+- **Workflow:** API regression
+- **Original workflow date:** October 30, 2026
+- **Run:** #1
+- **Run ID:** `41100845924`
+- **Inspected execution:** Successful rerun, attempt #2
+- **Commit:** `8a56c9d` (short SHA)
+- **Branch:** `main`
+- **Trigger:** Push
+- **Result:** PASS
+
+[View GitHub Actions run #1](https://github.com/vivaciousdove/api-qa-portfolio/actions/runs/41100845924)
+
+[View Newman execution log](https://github.com/vivaciousdove/api-qa-portfolio/actions/runs/41100845924/job/124354592567)
+
+The inspected execution log confirms 16 requests, 74 assertions, and zero failures. The report-saving workflow step also completed successfully. Downloadable artifacts from this historical run are not currently confirmed as available.
+
+The suite covers six JSONPlaceholder regression requests and ten DummyJSON e-commerce requests.
 
 The e-commerce tests were also executed successfully in Postman.
 
@@ -24,7 +44,7 @@ The e-commerce tests were also executed successfully in Postman.
 3. `npm ci` installs the locked project dependencies, including Newman.
 4. `npm test` starts Newman, which reads `collections/regression.postman_collection.json`.
 5. Newman sends the API requests, evaluates the assertions, and generates reports.
-6. GitHub Actions uploads the reports for download.
+6. GitHub Actions uploads available reports as workflow artifacts.
 
 Newman runs the tests. GitHub Actions starts and coordinates the automated execution.
 
@@ -108,7 +128,7 @@ The **API regression** workflow starts on:
 
 To start a new manual run:
 
-1. Open the repository’s **Actions** tab.
+1. Open the repository's **Actions** tab.
 2. Select **API regression**.
 3. Click **Run workflow**.
 4. Select the branch and confirm.
@@ -119,8 +139,8 @@ To repeat an existing run using its original repository version, open that run a
 
 1. Open **Actions** and select a workflow run.
 2. Select the **regression** job.
-3. Expand **Run API regression** to inspect Newman’s output.
-4. Return to the run summary and download **api-regression-reports** for the JSON and JUnit reports.
+3. Expand **Run API regression** to inspect Newman's output.
+4. Return to the run summary and download **api-regression-reports**, if available, for the JSON and JUnit reports.
 
 The workflow attempts to upload available reports even when a previous step fails. Uploaded reports are retained for 14 days; download important evidence before it expires.
 
@@ -134,7 +154,7 @@ Practice API availability or sample data changes can cause failures. Investigate
 
 Create, update, and delete operations on these practice APIs are simulated rather than persistent. This project does not demonstrate persistent end-to-end CRUD behavior.
 
-Authentication, performance/load testing, security testing, carts, and checkout are outside the current scope. The search relevance assertion reflects observed matching across product titles and descriptions; it is not a formal specification of the API’s search algorithm.
+Authentication, performance/load testing, security testing, carts, and checkout are outside the current scope. The search relevance assertion reflects observed matching across product titles and descriptions; it is not a formal specification of the API's search algorithm.
 
 ## Skills demonstrated
 
