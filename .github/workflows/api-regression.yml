@@ -66,4 +66,4 @@ jobs:
           if-no-files-found: warn
 
           # Keep the uploaded reports for 14 days.
-          retention-days: 14
+          retention-days: 90
